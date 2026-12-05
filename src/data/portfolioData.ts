@@ -30,25 +30,53 @@ export interface SkillCategory {
 export const PORTFOLIO_DATA = {
   name: "Mohammed Junaid",
   shortName: "Junaid.",
-  roleTitle: "Growth Marketing Professional",
+  roleTitle: "Content Strategist",
   experienceYears: "2+ Years",
   oneLineDescription:
-    "Growth marketing professional with 2+ years of experience in e-commerce, digital marketing, and campaign management, with experience at Prime Video and D2C brands. I enjoy solving marketing problems, improving customer experiences, and turning ideas into measurable results.",
+    "Content strategist with 2+ years across streaming and e-commerce. At Prime Video, I worked in campaign ops on what viewers see across the app, where every title is grouped into categories — the same thinking behind content pillars. At Diva, a D2C ethnic wear brand, I apply it to product catalogs, search and social content so people find the right thing faster.",
   email: "junaidprdns@proton.me",
   linkedInUrl: "https://www.linkedin.com/in/mo-junaid010/",
-  statusText: "Available for Growth & Marketing Sprints",
+  statusText: "Open to Content Strategy Opportunities",
   headline: {
     prefix: "Hi, I'm Junaid.",
-    main: "I turn marketing problems into",
-    accent: "measurable results",
-    suffix: "for e-commerce and D2C brands.",
+    main: "I organize content so people",
+    accent: "find what they're looking for",
+    suffix: "— from Prime Video's home screen to D2C storefronts.",
   },
   projects: [
     {
-      id: "diva-seo",
+      id: "prime-video-categorization",
       number: "01",
-      category: "D2C E-COMMERCE / TECHNICAL SEO",
-      categoryTag: "D2C E-Commerce",
+      category: "STREAMING / CAMPAIGN OPS & CONTENT PLACEMENT",
+      categoryTag: "Content Taxonomy",
+      title: "Shaping What Viewers See on Prime Video",
+      shortDescription:
+        "As a Campaign Ops Associate, I made the changes viewers see on the Prime Video home screen and across the app, for the IN and LATCANZ marketplaces.",
+      fullNarrative:
+        "For 7 months I worked as a Campaign Ops Associate at Prime Video. Our team carried out the changes stakeholders asked for on the Prime Video home screen and across the rest of the interface — when what viewers saw changed, our team put it there. I worked on the IN and LATCANZ marketplaces. Every title on Prime Video sits in a category, row or collection, and seeing that up close taught me the principle behind content pillars: decide the few themes your content belongs to, place everything consistently, and make it easy for your audience to find what they want.",
+      role: "Campaign Ops Associate",
+      companyOrContext: "Prime Video — 7 months · IN & LATCANZ marketplaces",
+      keyActions: [
+        "Carried out stakeholder-requested changes to the Prime Video home screen and across the wider interface.",
+        "Worked across two marketplaces: IN and LATCANZ.",
+        "Saw up close how a large content library is grouped into categories, rows and collections so viewers can find what they want."
+      ],
+      outcomeLabel: "WHAT I TOOK FROM IT",
+      outcomeMetric: "Content Categories → Content Pillars",
+      outcomeSubtext: "7 months shaping the Prime Video experience across the IN and LATCANZ marketplaces",
+      isProjected: false,
+      tags: ["Prime Video", "Campaign Ops", "Content Placement", "IN & LATCANZ", "Content Pillars"],
+      methodology: [
+        { stage: "On Prime Video", details: "Every title sits in a category, row or collection, so viewers can browse and discover what suits them." },
+        { stage: "As a Content Strategist", details: "Every piece of brand content belongs to a pillar, so the audience knows what to expect and finds it easily." },
+        { stage: "At Diva", details: "I apply the same thinking to collections, SKUs, search and Reels — see the projects below." }
+      ]
+    },
+    {
+      id: "diva-seo",
+      number: "02",
+      category: "E-COMMERCE / CONTENT DISCOVERABILITY & SEO",
+      categoryTag: "Discoverability",
       title: "Diva SEO Audit & Reusable Audit Framework",
       shortDescription:
         "Built a reusable SEO audit framework and ran it on the full site (divastyle.in). Baseline score was 44/100 across on-page, technical, and content factors.",
@@ -81,10 +109,10 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "chatgpt-attribution",
-      number: "02",
-      category: "ATTRIBUTION & CATALOG OPERATIONS",
-      categoryTag: "Attribution & AI",
-      title: "Finding ChatGPT as a Sales Source + Fixing SKU Data",
+      number: "03",
+      category: "CATALOG TAXONOMY & ATTRIBUTION",
+      categoryTag: "Content Taxonomy",
+      title: "Cleaning Up 340+ SKUs & Finding ChatGPT as a Sales Source",
       shortDescription:
         "Uncovered ChatGPT as an untracked referral source in Shopify attribution data while auditing and correcting missing/incorrect SKUs across active product listings.",
       fullNarrative:
@@ -114,9 +142,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "spur-whatsapp",
-      number: "03",
-      category: "CONVERSATIONAL COMMERCE / AI",
-      categoryTag: "Attribution & AI",
+      number: "04",
+      category: "SOCIAL CONTENT / CONVERSATIONAL COMMERCE",
+      categoryTag: "Social Content",
       title: "WhatsApp AI Shopping Assistant on Spur",
       shortDescription:
         "Managed and improved Diva's Spur AI WhatsApp agent. Mapped and linked 20+ products to Instagram Reels for instantaneous Reel-to-checkout replies.",
@@ -144,9 +172,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "local-listings",
-      number: "04",
+      number: "05",
       category: "LOCAL SEO & REPUTATION",
-      categoryTag: "D2C E-Commerce",
+      categoryTag: "Discoverability",
       title: "Local Listings & Directory Standardization",
       shortDescription:
         "Standardized inconsistent business info (name, address, phone) across JustDial, Bing Places, MagicPin, and other high-volume local directories.",
@@ -176,9 +204,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "decathlon-gtm",
-      number: "05",
+      number: "06",
       category: "GTM STRATEGY & PAID ACQUISITION (MOCK CASE STUDY)",
-      categoryTag: "GTM Launch",
+      categoryTag: "Case Study",
       title: "Decathlon Basketball Launch Plan (Self-Initiated Case Study)",
       shortDescription:
         "A mock go-to-market plan for a ₹25 lakh basketball range launch across 4 cities, budget split by basketball potential, 4-stage messaging, and rigorous ad CTR kill-rules.",
@@ -208,72 +236,24 @@ export const PORTFOLIO_DATA = {
 
   skillCategories: [
     {
-      title: "Core Product Marketing",
-      description: "End-to-end product commercialization, narrative positioning, and funnel mechanics.",
-      skills: [
-        "Audience Segmentation",
-        "Content & Storytelling",
-        "Campaign Management",
-        "Demand Generation",
-        "Funnel Optimization",
-        "Product/Content Discovery",
-        "Customer Engagement",
-        "Marketing Operations",
-        "A/B Testing"
-      ]
+      title: "Content Strategy",
+      description: "Organizing content into clear themes and telling stories the audience cares about.",
+      skills: ["Content Pillars", "Content Taxonomy & Categorization", "Content Strategy", "Storytelling & Copy", "Audience Segmentation"]
     },
     {
-      title: "Go-to-Market & Launch",
-      description: "Cross-functional execution, regional localization, and high-velocity campaign rollouts.",
-      skills: [
-        "Campaign Execution",
-        "Launch Readiness",
-        "Regional Campaign Localization",
-        "Cross-functional Coordination",
-        "Stakeholder Management",
-        "High-velocity Execution",
-        "Workflow Management"
-      ]
+      title: "Discoverability",
+      description: "Making sure content and products are easy to find in search, catalogs and stores.",
+      skills: ["SEO", "Catalog & Metadata Management", "E-commerce Content", "Performance Analysis"]
     },
     {
-      title: "Customer & Market Understanding",
-      description: "Quantitative performance analysis, qualitative audience feedback, and retention loops.",
-      skills: [
-        "Audience Analysis",
-        "Customer Engagement",
-        "Content Strategy",
-        "Community Engagement",
-        "Performance Analysis",
-        "Customer Experience Optimization"
-      ]
+      title: "Social & Channels",
+      description: "Getting the right content in front of people where they already are.",
+      skills: ["Instagram Reels Content", "Conversational Commerce", "Campaign Planning"]
     },
     {
-      title: "Product & Digital Experience",
-      description: "E-commerce store performance, discoverability, search optimization, and web presence.",
-      skills: [
-        "E-commerce Marketing",
-        "Product Discoverability",
-        "SEO",
-        "Shopify",
-        "Website Management",
-        "Social Media Marketing"
-      ]
-    },
-    {
-      title: "Tools Relevant to Product Marketing",
-      description: "The core stack used daily for analytics, paid media, workflows, and AI-assisted creation.",
-      skills: [
-        "GA4",
-        "Google Ads",
-        "LinkedIn Ads",
-        "HubSpot CRM",
-        "Shopify",
-        "Asana",
-        "Slack",
-        "Figma",
-        "Adobe Express",
-        "AI/GPT Tools"
-      ]
+      title: "Tools",
+      description: "The stack I use day to day.",
+      skills: ["GA4", "Shopify", "Figma", "Adobe Express", "Asana", "AI Tools"]
     }
   ] as SkillCategory[]
 };

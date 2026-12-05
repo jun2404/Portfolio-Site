@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         {/* Zone 3: Primary CTA action */}
         <div className="flex items-center gap-3">
           <a
-            href={`mailto:${PORTFOLIO_DATA.email}?subject=Growth%20Marketing%20Inquiry%20%E2%80%94%20Mohammed%20Junaid`}
+            href={`mailto:${PORTFOLIO_DATA.email}?subject=Content%20Strategy%20Inquiry%20%E2%80%94%20Mohammed%20Junaid`}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#FAF7F2] bg-[#C1652F] hover:bg-[#96440f] active:scale-[0.98] transition-all shadow-sm hover:shadow-md cursor-pointer whitespace-nowrap"
           >
             Get in Touch
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             ))}
             <div className="pt-3 border-t border-[#2C2A28]/10 flex flex-col gap-2">
               <a
-                href={`mailto:${PORTFOLIO_DATA.email}?subject=Growth%20Marketing%20Inquiry%20%E2%80%94%20Mohammed%20Junaid`}
+                href={`mailto:${PORTFOLIO_DATA.email}?subject=Content%20Strategy%20Inquiry%20%E2%80%94%20Mohammed%20Junaid`}
                 className="w-full text-center py-3 rounded-full text-sm font-semibold text-[#FAF7F2] bg-[#C1652F] hover:bg-[#96440f] transition-colors shadow-sm"
               >
                 Get in Touch

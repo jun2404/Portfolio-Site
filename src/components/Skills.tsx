@@ -37,7 +37,7 @@ export const Skills: React.FC = () => {
             Skills & Expertise
           </h2>
           <p className="text-sm sm:text-base text-[#2C2A28]/75 leading-relaxed">
-            A cohesive bridge between strategic product marketing, campaign localization, and performance optimization.
+            Organizing content, making it easy to find, and putting it where the audience already is.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export const Skills: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills (e.g., SEO, GA4, GTM)..."
+              placeholder="Search skills (e.g., Content Pillars, SEO, GA4)..."
               className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-full bg-white border border-[#2C2A28]/15 focus:outline-none focus:border-[#C1652F] focus:ring-2 focus:ring-[#C1652F]/15 transition-all"
             />
             {searchQuery && (

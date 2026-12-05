@@ -4,7 +4,7 @@ import { Copy, Check, Send, Linkedin } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
-  const [subjectOption, setSubjectOption] = useState('Growth Strategy & E-com');
+  const [subjectOption, setSubjectOption] = useState('Content Strategy');
   const [customNote, setCustomNote] = useState('');
 
   const handleCopyEmail = () => {
@@ -18,7 +18,7 @@ export const Contact: React.FC = () => {
     const encodedBody = encodeURIComponent(
       customNote.trim()
         ? `${customNote}\n\nSent from portfolio website.`
-        : `Hi Junaid,\n\nI came across your portfolio and would love to discuss a growth / marketing opportunity.\n\nBest regards,`
+        : `Hi Junaid,\n\nI came across your portfolio and would love to discuss a content strategy opportunity.\n\nBest regards,`
     );
     return `mailto:${PORTFOLIO_DATA.email}?subject=${encodedSubject}&body=${encodedBody}`;
   };
@@ -36,7 +36,7 @@ export const Contact: React.FC = () => {
             Have a project in mind? Let's chat.
           </h2>
           <p className="text-sm sm:text-base text-[#2C2A28]/75 leading-relaxed">
-            No endless agency discovery decks or robotic automated pitches. Just honest, practical growth strategy explained like talking to a smart friend.
+            No endless agency discovery decks or robotic automated pitches. Just honest, practical content strategy explained like talking to a smart friend.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const Contact: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {['Growth Strategy & E-com', 'SEO Audit & Framework', 'GTM Launch Planning', 'Full-time / Advisory'].map((topic) => (
+              {['Content Strategy', 'Content Pillars & Taxonomy', 'SEO & Discoverability', 'Full-time / Advisory'].map((topic) => (
                 <button
                   key={topic}
                   type="button"

@@ -7,7 +7,7 @@ export const Projects: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('All');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
-  const filterTabs = ['All', 'D2C E-Commerce', 'Attribution & AI', 'GTM Launch'];
+  const filterTabs = ['All', 'Content Taxonomy', 'Discoverability', 'Social Content', 'Case Study'];
 
   const filteredProjects = PORTFOLIO_DATA.projects.filter((p) => {
     if (selectedFilter === 'All') return true;
@@ -30,7 +30,7 @@ export const Projects: React.FC = () => {
           </div>
 
           <p className="text-sm sm:text-base text-[#2C2A28]/75 max-w-md leading-relaxed">
-            Direct, measurable business outcomes powered by technical SEO frameworks, attribution discovery, and rigorous go-to-market planning.
+            How I organize content so audiences can find it — across a streaming catalog, an online store and social channels.
           </p>
         </div>
 

@@ -13,7 +13,7 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#2C2A28] flex flex-col font-sans selection:bg-[#C1652F]/20 selection:text-[#96440f]">
+    <div className="min-h-screen bg-ink text-bone flex flex-col font-sans">
       {/* Navigation */}
       <Navbar />
 

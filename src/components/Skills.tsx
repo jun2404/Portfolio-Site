@@ -25,39 +25,40 @@ export const Skills: React.FC = () => {
   });
 
   return (
-    <section id="skills" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-[#2C2A28]/8 bg-[#FAF7F2]">
-      <div className="max-w-5xl mx-auto space-y-12">
-        
-        {/* Section Header matching Stitch */}
-        <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="text-xs font-bold tracking-widest text-[#C1652F] uppercase">
-            Capabilities
+    <section id="skills" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline bg-ink">
+      <div className="max-w-7xl mx-auto space-y-12">
+
+        {/* Section Header */}
+        <div>
+          <div className="flex items-center justify-between pb-5 border-b border-hairline">
+            <span className="t-label text-xs sm:text-sm">Capabilities</span>
+            <span className="t-counter text-xs sm:text-sm">03 / 04</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C2A28] tracking-tight">
-            Skills & Expertise
+          <h2 className="t-headline text-3xl sm:text-4xl md:text-5xl mt-12 sm:mt-16">
+            Skills & expertise.
           </h2>
-          <p className="text-sm sm:text-base text-[#2C2A28]/75 leading-relaxed">
+          <p className="t-body text-graphite text-base sm:text-lg max-w-xl mt-6">
             Organizing content, making it easy to find, and putting it where the audience already is.
           </p>
         </div>
 
         {/* Controls: Search, Category Tabs & View Switcher */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          
+
           {/* Quick Search */}
           <div className="relative w-full sm:w-72">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#2C2A28]/40" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-graphite" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skills (e.g., Content Pillars, SEO, GA4)..."
-              className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-full bg-white border border-[#2C2A28]/15 focus:outline-none focus:border-[#C1652F] focus:ring-2 focus:ring-[#C1652F]/15 transition-all"
+              className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-ink border border-hairline text-bone placeholder:text-graphite rounded-full focus:outline-none focus:border-graphite transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#2C2A28]/50 hover:text-[#2C2A28]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-graphite hover:text-bone transition-colors cursor-pointer"
               >
                 Clear
               </button>
@@ -65,13 +66,13 @@ export const Skills: React.FC = () => {
           </div>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center gap-1 p-1 rounded-full bg-[#E8DCC8]/50 border border-[#2C2A28]/8 text-xs font-medium self-end sm:self-auto">
+          <div className="flex items-center gap-1 p-1 rounded-full text-xs font-medium self-end sm:self-auto">
             <button
               onClick={() => setViewMode('cloud')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-colors cursor-pointer ${
                 viewMode === 'cloud'
-                  ? 'bg-white text-[#2C2A28] shadow-sm font-semibold'
-                  : 'text-[#2C2A28]/70 hover:text-[#2C2A28]'
+                  ? 'bg-bone text-ink border-bone font-semibold'
+                  : 'border-hairline text-graphite hover:text-bone hover:border-graphite'
               }`}
             >
               <Sparkles size={13} />
@@ -79,10 +80,10 @@ export const Skills: React.FC = () => {
             </button>
             <button
               onClick={() => setViewMode('categories')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-colors cursor-pointer ${
                 viewMode === 'categories'
-                  ? 'bg-white text-[#2C2A28] shadow-sm font-semibold'
-                  : 'text-[#2C2A28]/70 hover:text-[#2C2A28]'
+                  ? 'bg-bone text-ink border-bone font-semibold'
+                  : 'border-hairline text-graphite hover:text-bone hover:border-graphite'
               }`}
             >
               <Layers size={13} />
@@ -92,15 +93,15 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+              className={`px-4 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeCategory === cat
-                  ? 'bg-[#C1652F] text-[#FAF7F2] shadow-sm'
-                  : 'bg-[#E8DCC8]/40 text-[#2C2A28]/80 hover:bg-[#E8DCC8]/80 border border-[#2C2A28]/8'
+                  ? 'bg-bone text-ink border-bone'
+                  : 'border-hairline text-graphite hover:text-bone hover:border-graphite'
               }`}
             >
               {cat}
@@ -108,20 +109,20 @@ export const Skills: React.FC = () => {
           ))}
         </div>
 
-        {/* View Mode 1: Stitch Pill Cloud */}
+        {/* View Mode 1: Skill Cloud */}
         {viewMode === 'cloud' && (
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 max-w-4xl mx-auto py-4">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 py-4">
             {filteredSkills.length === 0 ? (
-              <div className="text-center py-12 text-sm text-[#2C2A28]/60">
+              <div className="py-12 text-sm text-graphite">
                 No matching skills found for "{searchQuery}".
               </div>
             ) : (
               filteredSkills.map((item, idx) => (
                 <div
                   key={`${item.name}-${idx}`}
-                  className="group relative px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#E8DCC8]/60 hover:bg-[#E8DCC8] border border-[#2C2A28]/10 shadow-sm hover:shadow transition-all duration-200 cursor-default"
+                  className="border border-hairline text-bone text-sm rounded-full px-3.5 py-1.5 hover:border-graphite transition-colors cursor-default"
                 >
-                  <span className="font-display text-xs sm:text-sm font-medium text-[#2C2A28] group-hover:text-[#96440f] transition-colors">
+                  <span>
                     {item.name}
                   </span>
                 </div>
@@ -130,7 +131,7 @@ export const Skills: React.FC = () => {
           </div>
         )}
 
-        {/* View Mode 2: Category Structured Cards */}
+        {/* View Mode 2: Category Groups */}
         {viewMode === 'categories' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
             {PORTFOLIO_DATA.skillCategories
@@ -144,13 +145,13 @@ export const Skills: React.FC = () => {
                 return (
                   <div
                     key={category.title}
-                    className="p-6 rounded-3xl bg-white border border-[#2C2A28]/8 shadow-warm-resting space-y-4"
+                    className="border-t border-hairline pt-6 space-y-4"
                   >
                     <div>
-                      <h3 className="font-display text-lg font-bold text-[#2C2A28]">
+                      <h3 className="t-subclaim text-lg">
                         {category.title}
                       </h3>
-                      <p className="text-xs text-[#2C2A28]/70 mt-1 leading-relaxed">
+                      <p className="text-graphite text-sm mt-1 leading-relaxed">
                         {category.description}
                       </p>
                     </div>
@@ -159,7 +160,7 @@ export const Skills: React.FC = () => {
                       {categoryFilteredSkills.map((skill) => (
                         <span
                           key={skill}
-                          className="px-3.5 py-1.5 rounded-full bg-[#E8DCC8]/40 border border-[#2C2A28]/8 text-xs font-medium text-[#2C2A28]"
+                          className="border border-hairline text-bone text-sm rounded-full px-3.5 py-1.5 hover:border-graphite transition-colors"
                         >
                           {skill}
                         </span>

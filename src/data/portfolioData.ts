@@ -39,9 +39,8 @@ export const PORTFOLIO_DATA = {
   statusText: "Open to Content Strategy Opportunities",
   headline: {
     prefix: "Hi, I'm Junaid.",
-    main: "I organize content so people",
-    accent: "find what they're looking for",
-    suffix: "— from Prime Video's home screen to D2C storefronts.",
+    main: "I organize content so people find what they're looking for.",
+    aside: "(From Prime Video's home screen to D2C storefronts.)",
   },
   projects: [
     {

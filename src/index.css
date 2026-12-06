@@ -1,31 +1,128 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Fonts — local files only (public/fonts). Never link a font CDN.
+   Unbounded: display / headlines. Inter: aside, body, labels.
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('/fonts/Unbounded-Variable.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+   Junaid design system tokens
+   ink       background (never pure black)
+   bone      headlines + body (never pure white)
+   signal    labels, asides, numerals, arrow button. Nothing else.
+   graphite  counters + tertiary text
+   hairline  1px rules and borders only
+   ink-raised  modal / hover surface, used sparingly
+   ------------------------------------------------------------------ */
 @theme {
-  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-canvas: #FAF7F2;
-  --color-beige: #E8DCC8;
-  --color-charcoal: #2C2A28;
-  --color-terracotta: #C1652F;
-  --color-terracotta-dark: #96440f;
-  --color-terracotta-light: #fbeee7;
-  --color-gold: #C08A4E;
+  --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --color-ink: #141414;
+  --color-ink-raised: #1B1B1A;
+  --color-bone: #F5F4EE;
+  --color-signal: #E04E2E;
+  --color-graphite: #8A8A84;
+  --color-hairline: #2A2A28;
+}
+
+html {
+  background-color: #141414;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #FAF7F2;
-  color: #2C2A28;
+  background-color: #141414;
+  color: #F5F4EE;
 }
 
 h1, h2, h3, h4, h5, h6, .font-display {
   font-family: var(--font-display);
 }
 
-.shadow-warm-resting {
-  box-shadow: 0 8px 30px -4px rgba(44, 42, 40, 0.05), 0 2px 8px -2px rgba(193, 101, 47, 0.04);
+::selection {
+  background-color: rgb(224 78 46 / 0.35);
+  color: #F5F4EE;
 }
 
-.shadow-warm-hover {
-  box-shadow: 0 16px 40px -6px rgba(44, 42, 40, 0.09), 0 4px 14px -2px rgba(193, 101, 47, 0.08);
+/* ------------------------------------------------------------------
+   Type roles (web scale of the carousel system)
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Display 800 — the one claim per section */
+  .t-headline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: #F5F4EE;
+  }
+
+  /* Display 700 — card titles, secondary claims */
+  .t-subclaim {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #F5F4EE;
+  }
+
+  /* Grotesk 300 in Signal — the bracketed second voice */
+  .t-aside {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.3;
+    color: #E04E2E;
+  }
+
+  /* Grotesk 400 — body copy */
+  .t-body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.45;
+    color: #F5F4EE;
+  }
+
+  /* Grotesk 600 caps +16% — section labels (only all-caps text) */
+  .t-label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    color: #E04E2E;
+  }
+
+  /* Grotesk 500 +12% — page counters */
+  .t-counter {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #8A8A84;
+  }
+
+  /* Grotesk 600 in Signal — list numerals */
+  .t-numeral {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #E04E2E;
+  }
 }

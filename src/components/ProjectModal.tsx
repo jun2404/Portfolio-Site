@@ -1,11 +1,28 @@
 import React, { useEffect } from 'react';
 import { Project, PORTFOLIO_DATA } from '../data/portfolioData';
-import { X, ExternalLink, CheckCircle2, AlertTriangle, ArrowUpRight, TrendingUp } from 'lucide-react';
+import { X, ArrowUpRight } from 'lucide-react';
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
+
+const KEEP_UPPER = new Set(['SEO', 'AI', 'GTM', 'D2C', 'SKU', 'IN', 'LATCANZ']);
+
+const toTitleCase = (s: string): string =>
+  s
+    .split(/(\s+)/)
+    .map((part) => {
+      if (!part.trim()) return part;
+      const bare = part.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      if (KEEP_UPPER.has(bare)) return part.toUpperCase();
+      return part.toLowerCase().replace(/[a-z]/, (c) => c.toUpperCase());
+    })
+    .join('');
+
+const SectionHeading: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <h3 className="t-label text-xs pb-3 border-b border-hairline">{children}</h3>
+);
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   // Handle ESC key press
@@ -27,141 +44,124 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-[#2C2A28]/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-ink/85"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FAF7F2] rounded-3xl border border-[#2C2A28]/10 shadow-2xl p-6 sm:p-8 md:p-10 space-y-8"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-ink border border-hairline rounded-md p-6 sm:p-8 md:p-10 space-y-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 sm:top-6 sm:right-6 p-2 rounded-full text-[#2C2A28]/60 hover:text-[#2C2A28] hover:bg-[#E8DCC8]/50 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 sm:top-6 sm:right-6 w-9 h-9 inline-flex items-center justify-center rounded-full border border-hairline text-graphite hover:text-bone hover:border-graphite transition-colors cursor-pointer"
           aria-label="Close modal"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         {/* Modal Header */}
-        <div className="space-y-3 pr-8">
-          <div className="flex items-center gap-2.5">
-            <span className="font-display font-bold text-xs px-2.5 py-1 rounded-full bg-[#E8DCC8]/80 text-[#C1652F] tracking-wide">
-              {project.number}
-            </span>
-            <span className="text-xs font-semibold tracking-wider uppercase text-[#C1652F]">
-              {project.category}
+        <div className="space-y-4 pr-12">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="t-numeral text-sm">{project.number}</span>
+            <span className="text-graphite text-xs sm:text-sm font-medium normal-case">
+              {toTitleCase(project.category)}
             </span>
           </div>
 
-          <h2 id="modal-project-title" className="font-display text-2xl sm:text-3xl font-bold text-[#2C2A28]">
+          <h2 id="modal-project-title" className="t-headline text-2xl sm:text-3xl md:text-4xl">
             {project.title}
           </h2>
 
-          <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs sm:text-sm text-[#2C2A28]/70">
-            <span>Role: <strong className="text-[#2C2A28] font-semibold">{project.role}</strong></span>
-            <span>·</span>
-            <span>Context: <strong className="text-[#2C2A28] font-semibold">{project.companyOrContext}</strong></span>
+          <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-graphite text-sm">
+            <span>Role: <span className="text-bone">{project.role}</span></span>
+            <span aria-hidden="true">·</span>
+            <span>Context: <span className="text-bone">{project.companyOrContext}</span></span>
           </div>
         </div>
 
-        {/* Outcome Highlight Box */}
-        <div className={`p-5 sm:p-6 rounded-2xl border ${
-          project.isProjected
-            ? 'bg-[#E8DCC8]/40 border-[#C08A4E]/30'
-            : 'bg-[#E8DCC8]/60 border-[#C1652F]/20'
-        }`}>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C1652F] mb-1.5">
-            <TrendingUp size={15} />
-            <span>{project.outcomeLabel}</span>
+        {/* Outcome */}
+        <div className="border-l-2 border-signal pl-5 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="t-label text-xs">{project.outcomeLabel}</span>
             {project.isProjected && (
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#C08A4E]/20 text-[#82551d]">
-                Self-Initiated Model
+              <span className="border border-hairline text-graphite text-[11px] rounded-full px-2">
+                Self-initiated model
               </span>
             )}
           </div>
-          <div className="font-display text-xl sm:text-2xl font-bold text-[#2C2A28]">
-            {project.outcomeMetric}
-          </div>
-          <p className="text-xs sm:text-sm text-[#2C2A28]/80 mt-1">
-            {project.outcomeSubtext}
-          </p>
+          <div className="t-subclaim text-xl sm:text-2xl">{project.outcomeMetric}</div>
+          <p className="text-graphite text-sm">{project.outcomeSubtext}</p>
         </div>
 
         {/* Full Narrative */}
         <div className="space-y-4">
-          <h3 className="font-display text-lg font-bold text-[#2C2A28]">
-            Overview & Context
-          </h3>
-          <p className="text-sm sm:text-base text-[#2C2A28]/85 leading-relaxed">
-            {project.fullNarrative}
-          </p>
+          <SectionHeading>Overview & Context</SectionHeading>
+          <p className="t-body text-base text-bone/85">{project.fullNarrative}</p>
         </div>
 
         {/* Top Issues Found (if applicable) */}
         {project.topIssues && project.topIssues.length > 0 && (
-          <div className="space-y-3">
-            <h3 className="font-display text-lg font-bold text-[#2C2A28] flex items-center gap-2">
-              <AlertTriangle size={18} className="text-[#C1652F]" />
-              <span>Core Bottlenecks Identified</span>
-            </h3>
-            <ul className="space-y-2">
+          <div className="space-y-1">
+            <SectionHeading>Core Bottlenecks Identified</SectionHeading>
+            <ol>
               {project.topIssues.map((issue, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm text-[#2C2A28]/80">
-                  <span className="text-[#C1652F] font-bold mt-0.5">•</span>
-                  <span>{issue}</span>
+                <li
+                  key={idx}
+                  className="flex items-start gap-4 py-3.5 border-b border-hairline"
+                >
+                  <span className="t-numeral text-sm shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="t-body text-base text-bone/85">{issue}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {/* Key Actions */}
+        <div className="space-y-1">
+          <SectionHeading>Key Execution Steps</SectionHeading>
+          <ol>
+            {project.keyActions.map((action, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-4 py-3.5 border-b border-hairline"
+              >
+                <span className="t-numeral text-sm shrink-0">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="t-body text-base text-bone/85">{action}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Methodology / Funnel Breakdown */}
+        {project.methodology && (
+          <div className="space-y-1">
+            <SectionHeading>Methodology & Framework</SectionHeading>
+            <ul>
+              {project.methodology.map((m, idx) => (
+                <li key={idx} className="py-3.5 border-b border-hairline">
+                  <div className="text-bone font-semibold text-sm sm:text-base">{m.stage}</div>
+                  <div className="text-graphite text-sm mt-1 leading-snug">{m.details}</div>
                 </li>
               ))}
             </ul>
           </div>
         )}
 
-        {/* Key Actions & Systematic Execution */}
-        <div className="space-y-3">
-          <h3 className="font-display text-lg font-bold text-[#2C2A28] flex items-center gap-2">
-            <CheckCircle2 size={18} className="text-emerald-600" />
-            <span>Key Execution Steps</span>
-          </h3>
-          <ul className="space-y-2.5">
-            {project.keyActions.map((action, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#2C2A28]/85">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C1652F] mt-2 shrink-0" />
-                <span>{action}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Methodology / Funnel Breakdown */}
-        {project.methodology && (
-          <div className="space-y-3">
-            <h3 className="font-display text-lg font-bold text-[#2C2A28]">
-              Methodology & Framework
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {project.methodology.map((m, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-white border border-[#2C2A28]/8">
-                  <div className="font-semibold text-xs text-[#C1652F] uppercase tracking-wide">
-                    {m.stage}
-                  </div>
-                  <div className="text-xs sm:text-sm text-[#2C2A28]/80 mt-1 leading-snug">
-                    {m.details}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Tags */}
-        <div className="pt-4 border-t border-[#2C2A28]/10 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs px-3 py-1 rounded-full bg-[#E8DCC8]/50 text-[#2C2A28]/80 border border-[#2C2A28]/8"
+              className="border border-hairline text-graphite text-xs rounded-full px-2.5 py-1"
             >
               {tag}
             </span>
@@ -169,18 +169,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Footer CTAs in Modal */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#2C2A28]/10">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-hairline">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#2C2A28] hover:bg-[#E8DCC8]/50 transition-colors"
+            className="text-graphite hover:text-bone text-sm font-medium transition-colors cursor-pointer"
           >
-            Close Breakdown
+            Close breakdown
           </button>
           <a
             href={`mailto:${PORTFOLIO_DATA.email}?subject=Discussion%20re:%20${encodeURIComponent(project.title)}`}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#FAF7F2] bg-[#C1652F] hover:bg-[#96440f] transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-bone text-ink hover:bg-bone/90 transition-colors"
           >
-            <span>Discuss This Work</span>
+            <span>Discuss this work</span>
             <ArrowUpRight size={15} />
           </a>
         </div>

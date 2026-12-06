@@ -1,106 +1,90 @@
 import React from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { PortraitCard } from './PortraitCard';
 import { ArrowDown, Mail, ArrowUpRight } from 'lucide-react';
 
 interface HeroProps {
   onOpenContact?: () => void;
 }
 
+const STATS = [
+  { value: '2+ Years', label: 'Streaming & E-com' },
+  { value: 'Prime Video', label: 'Campaign Ops · IN & LATCANZ' },
+  { value: '340+', label: 'SKUs Standardized' }
+];
+
 export const Hero: React.FC<HeroProps> = () => {
   return (
-    <section id="about" className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 lg:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section id="about" className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Column: Editorial Headline & Narrative */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-6 sm:space-y-8">
-            
-            {/* Top Eyebrow Status Pill matching Stitch */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8DCC8]/60 border border-[#2C2A28]/8 text-xs sm:text-sm font-medium text-[#2C2A28]/90">
-              <span className="w-2 h-2 rounded-full bg-[#C1652F]" />
-              <span>Content Strategist · Streaming & E-commerce</span>
-            </div>
+        <div className="flex items-baseline justify-between pb-5 border-b border-hairline">
+          <span className="t-label text-xs sm:text-sm">Content strategist</span>
+          <span className="t-counter text-xs sm:text-sm">01 / 04</span>
+        </div>
 
-            {/* Huge Display Hero Title */}
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold tracking-tight text-[#2C2A28] leading-[1.1] text-balance">
-              {PORTFOLIO_DATA.headline.prefix}{' '}
-              <span className="text-[#C1652F] block sm:inline">
-                {PORTFOLIO_DATA.headline.main} {PORTFOLIO_DATA.headline.accent}
-              </span>{' '}
-              {PORTFOLIO_DATA.headline.suffix}
-            </h1>
+        <h1 className="t-headline mt-12 sm:mt-16 max-w-5xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-balance">
+          {PORTFOLIO_DATA.headline.prefix} {PORTFOLIO_DATA.headline.main}
+        </h1>
 
-            {/* Narrative Prose */}
-            <p className="font-sans text-base sm:text-lg md:text-xl text-[#2C2A28]/80 leading-relaxed max-w-2xl text-pretty">
-              {PORTFOLIO_DATA.oneLineDescription}
-            </p>
+        <p className="t-aside mt-8 sm:mt-12 text-xl sm:text-2xl md:text-3xl">
+          {PORTFOLIO_DATA.headline.aside}
+        </p>
 
-            {/* Dual CTAs matching Stitch */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href={`mailto:${PORTFOLIO_DATA.email}?subject=Content%20Strategy%20Inquiry%20%E2%80%94%20Mohammed%20Junaid`}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm sm:text-base text-[#FAF7F2] bg-[#C1652F] hover:bg-[#96440f] active:scale-[0.98] transition-all shadow-sm hover:shadow-md cursor-pointer"
-              >
-                <span>Get in Touch</span>
-                <Mail size={16} />
-              </a>
+        <p className="t-body text-bone/85 text-base sm:text-lg max-w-2xl mt-8">
+          {PORTFOLIO_DATA.oneLineDescription}
+        </p>
 
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-medium text-sm sm:text-base text-[#2C2A28] bg-[#E8DCC8]/60 hover:bg-[#E8DCC8] border border-[#2C2A28]/10 active:scale-[0.98] transition-all cursor-pointer"
-              >
-                <span>View Projects</span>
-                <ArrowDown size={16} className="text-[#C1652F]" />
-              </a>
+        <div className="flex flex-wrap items-center gap-4 mt-8">
+          <a
+            href={`mailto:${PORTFOLIO_DATA.email}?subject=Content%20Strategy%20Inquiry%20%E2%80%94%20Mohammed%20Junaid`}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm sm:text-base bg-bone text-ink hover:bg-bone/90 transition-colors"
+          >
+            <span>Get in touch</span>
+            <Mail size={16} />
+          </a>
 
-              <a
-                href={PORTFOLIO_DATA.linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full font-medium text-sm text-[#2C2A28]/70 hover:text-[#2C2A28] transition-colors"
-                aria-label="LinkedIn profile"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight size={15} />
-              </a>
-            </div>
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm sm:text-base border border-hairline text-bone hover:border-graphite transition-colors"
+          >
+            View projects
+          </a>
 
-            {/* Quick trust metrics / badges */}
-            <div className="pt-6 sm:pt-8 border-t border-[#2C2A28]/10 w-full grid grid-cols-3 gap-4 max-w-lg">
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-bold text-[#C1652F] tabular-nums">
-                  2+ Years
-                </div>
-                <div className="text-xs sm:text-sm text-[#2C2A28]/70 font-medium">
-                  Streaming & E-com
-                </div>
+          <a
+            href={PORTFOLIO_DATA.linkedInUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-2 py-3.5 font-medium text-sm text-graphite hover:text-bone transition-colors"
+            aria-label="LinkedIn profile"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+
+        <div className="flex items-center gap-2 mt-8 text-graphite text-sm">
+          <span className="w-1.5 h-1.5 rounded-full bg-signal" />
+          <span>{PORTFOLIO_DATA.statusText}</span>
+        </div>
+
+        <div className="mt-16 sm:mt-24 pt-8 border-t border-hairline grid grid-cols-3 gap-4 sm:gap-8">
+          {STATS.map((stat) => (
+            <div key={stat.value}>
+              <div className="font-display font-bold text-2xl sm:text-3xl text-signal tabular-nums">
+                {stat.value}
               </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-bold text-[#2C2A28] tabular-nums">
-                  Prime Video
-                </div>
-                <div className="text-xs sm:text-sm text-[#2C2A28]/70 font-medium">
-                  Campaign Ops · IN & LATCANZ
-                </div>
-              </div>
-              <div>
-                <div className="font-display text-2xl sm:text-3xl font-bold text-[#C08A4E] tabular-nums">
-                  340+
-                </div>
-                <div className="text-xs sm:text-sm text-[#2C2A28]/70 font-medium">
-                  SKUs Standardized
-                </div>
-              </div>
+              <div className="mt-2 text-graphite text-xs sm:text-sm font-medium">{stat.label}</div>
             </div>
+          ))}
+        </div>
 
-          </div>
-
-          {/* Right Column: Editorial Portrait Card */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <PortraitCard />
-          </div>
-
+        <div className="flex justify-end mt-12 sm:mt-16">
+          <a
+            href="#projects"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-signal text-ink inline-flex items-center justify-center"
+            aria-label="Scroll to projects"
+          >
+            <ArrowDown size={24} />
+          </a>
         </div>
       </div>
     </section>
